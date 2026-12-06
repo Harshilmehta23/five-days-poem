@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Five Days — A Rare, Quiet Miracle</title>
+  <meta name="description" content="Five days were all that our worlds could allow — a poetic memory wall." />
+  <meta property="og:title" content="Five Days — A Rare, Quiet Miracle" />
+  <meta property="og:description" content="Some bonds aren't measured in years or in miles. They live in five days, in a handful of smiles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Particle & Interactive Spray Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="spray-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Wall Grain Overlay -->
+  <div class="wall-grain" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Hidden YouTube Player Container -->
+  <div id="yt-player-wrap" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Intro Curtain / Music Gate -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Welcome">
+    <div class="intro-splatter intro-splatter-1"></div>
+    <div class="intro-splatter intro-splatter-2"></div>
+    <div class="intro-card">
+      <div class="intro-tag">A MEMORY WALL</div>
+      <h1 class="intro-title">
+        <span class="graffiti-stroke">Five Days</span>
+      </h1>
+      <p class="intro-sub">A borrowed horizon, a sacred <em>right now</em>.</p>
+
+      <div class="intro-hourglass" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8h28M18 56h28M22 8v8c0 6 10 10 10 16s-10 10-10 16v8M42 8v8c0 6-10 10-10 16s10 10 10 16v8"/>
+          <path class="sand-top" d="M26 16h12l-6 9-6-9z" fill="currentColor" stroke="none"/>
+          <path class="sand-bottom" d="M25 52h14l-7-9-7 9z" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+
+      <button class="btn-enter" id="btn-enter">
+        <span class="btn-enter-icon">♪</span>
+        <span>Open with Music</span>
+      </button>
+      <button class="btn-silent" id="btn-silent">Continue silently</button>
+    </div>
+  </div>
+
+  <!-- Right-side Chapter Navigation Dots -->
+  <nav class="chapter-nav" aria-label="Poem sections">
+    <a href="#hero" class="nav-dot active" data-section="hero" title="Cover"><span>Cover</span></a>
+    <a href="#chapter-1" class="nav-dot" data-section="chapter-1" title="The Exit"><span>I. The Exit</span></a>
+    <a href="#chapter-2" class="nav-dot" data-section="chapter-2" title="The Spark"><span>II. The Spark</span></a>
+    <a href="#chapter-3" class="nav-dot" data-section="chapter-3" title="The Glow"><span>III. The Glow</span></a>
+    <a href="#chapter-4" class="nav-dot" data-section="chapter-4" title="A Rare Wonder"><span>IV. Wonder</span></a>
+    <a href="#chapter-5" class="nav-dot" data-section="chapter-5" title="Last Wish"><span>V. Last Wish</span></a>
+    <a href="#chapter-6" class="nav-dot" data-section="chapter-6" title="Always"><span>VI. Always</span></a>
+  </nav>
+
+  <!-- Floating Music & Spray Controls -->
+  <div class="floating-dock" id="floating-dock">
+    <button class="dock-btn" id="btn-spray-mode" title="Toggle Graffiti Spray Mode (draw on the wall)">
+      <span class="dock-icon">🎨</span>
+      <span class="dock-label">Spray Wall</span>
+    </button>
+    <div class="music-pill" id="music-pill">
+      <button class="music-toggle" id="btn-music-toggle" aria-label="Play or pause background music">
+        <span class="eq-bars" id="eq-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="music-play-icon" id="music-play-icon">▶</span>
+      </button>
+      <div class="music-meta">
+        <span class="music-status" id="music-status">Soundtrack</span>
+        <a class="music-ext" href="https://music.youtube.com/watch?v=O-Av6mKnYBY&si=slThCjd51siB6JQg&drli=1" target="_blank" rel="noopener noreferrer">YouTube Music ↗</a>
+      </div>
+      <button class="music-mute" id="btn-music-mute" aria-label="Mute or unmute" title="Mute / Unmute">🔊</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="section hero" id="hero">
+      <div class="graffiti-bg-layer" aria-hidden="true">
+        <svg class="graffiti-svg hero-tag-left" viewBox="0 0 420 140">
+          <path class="draw-path" d="M25 95 C 70 20, 140 20, 165 85 C 185 130, 260 35, 315 65 C 350 85, 380 40, 405 55" fill="none" stroke="rgba(244,185,97,0.35)" stroke-width="4" stroke-linecap="round" />
+          <circle cx="385" cy="35" r="5" fill="#e86f51" opacity="0.65" />
+          <circle cx="398" cy="48" r="3" fill="#f4b961" opacity="0.7" />
+        </svg>
+        <div class="spray-blob blob-gold"></div>
+        <div class="spray-blob blob-coral"></div>
+        <div class="spray-blob blob-cyan"></div>
+      </div>
+
+      <div class="hero-content reveal">
+        <span class="chapter-pill">A Poem in Six Chapters</span>
+        <h1 class="hero-title">
+          <span class="hero-line-1">Five Days</span>
+          <span class="hero-graffiti-sub">honest &amp; true</span>
+        </h1>
+        <p class="hero-lead">
+          Some bonds aren’t measured in years or in miles —<br />
+          they live in five days, in a handful of smiles.
+        </p>
+
+        <div class="hero-mini-frames">
+          <div class="mini-polaroid tilt-left" data-lightbox="assets/her.jpg" data-caption="A mind full of wisdom, a spirit of grace.">
+            <img src="assets/her.jpg" alt="Her smiling portrait" />
+          </div>
+          <div class="mini-heart" aria-hidden="true">✦</div>
+          <div class="mini-polaroid tilt-right" data-lightbox="assets/him.jpg" data-caption="Grateful for every frame, every laugh, every hour.">
+            <img src="assets/him.jpg" alt="His smiling portrait" />
+          </div>
+        </div>
+
+        <a href="#chapter-1" class="scroll-cue">
+          <span>Scroll to read</span>
+          <span class="scroll-arrow">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER I: THE EXIT -->
+    <section class="section chapter" id="chapter-1">
+      <div class="graffiti-accent accent-top-right reveal" aria-hidden="true">
+        <span class="tag-text tag-gold">chapter 01</span>
+        <svg class="underline-svg" viewBox="0 0 220 28">
+          <path class="draw-path" d="M6 18 Q 110 2, 214 14" fill="none" stroke="#f4b961" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">I</span>
+          <h2 class="chapter-title">An Exit That Opened a Door</h2>
+        </div>
+
+        <div class="stanza-grid">
+          <article class="stanza-card reveal">
+            <div class="card-tape tape-left"></div>
+            <p class="poem-lines">
+              <span>It began at an exit, a door halfway closed,</span>
+              <span>With a letter of leaving and a chapter I’d chose.</span>
+              <span>You stepped in to keep me, just doing your part—</span>
+              <span>Unaware you were opening a space in my heart.</span>
+              <span>I stayed for the work, or so I believed,</span>
+              <span>Never guessing the gift that we both would receive.</span>
+            </p>
+          </article>
+
+          <article class="stanza-card reveal delay-1">
+            <div class="card-tape tape-right"></div>
+            <p class="poem-lines">
+              <span>For months it was meetings, and deadlines, and plans,</span>
+              <span>Two lives separated by years and by spans.</span>
+              <span>Yet somewhere between all the tasks of the day,</span>
+              <span>The titles grew quiet and drifted away.</span>
+              <span>A few words of life, a few truths left unguarded,</span>
+              <span>And a rare kind of trust had quietly started.</span>
+            </p>
+          </article>
+        </div>
+
+        <div class="graffiti-wall-note reveal" aria-hidden="true">
+          <span class="spray-word spray-coral">“a rare kind of trust”</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER II: THE SPARK & BORROWED HORIZON -->
+    <section class="section chapter chapter-alt" id="chapter-2">
+      <div class="spray-blob blob-rose" aria-hidden="true"></div>
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">II</span>
+          <h2 class="chapter-title">A Spark &amp; a Borrowed Horizon</h2>
+        </div>
+
+        <div class="stanza-feature reveal">
+          <div class="graffiti-callout left-callout" aria-hidden="true">
+            <span class="neon-tag">love you ✦</span>
+          </div>
+          <article class="stanza-card wide-card">
+            <p class="poem-lines">
+              <span>Then came a small phrase, spoken light as a breeze—</span>
+              <span>A casual <em>love you</em>, offered with ease.</span>
+              <span>I let the night pass without saying a word,</span>
+              <span>Holding the weight of the kindness I’d heard.</span>
+              <span>And when I spoke back, just a day out of time,</span>
+              <span>That pause turned a spark into something sublime.</span>
+            </p>
+          </article>
+        </div>
+
+        <div class="stanza-feature reverse reveal">
+          <div class="graffiti-callout right-callout" aria-hidden="true">
+            <span class="neon-tag cyan-tag">right now</span>
+            <svg class="doodle-stars" viewBox="0 0 120 70" width="110">
+              <path class="draw-path" d="M20 35 L25 20 L30 35 L45 40 L30 45 L25 60 L20 45 L5 40 Z" fill="none" stroke="#5ce1e6" stroke-width="2" />
+              <path class="draw-path" d="M85 18 L88 10 L91 18 L99 21 L91 24 L88 32 L85 24 L77 21 Z" fill="none" stroke="#f4b961" stroke-width="2" />
+            </svg>
+          </div>
+          <article class="stanza-card wide-card">
+            <p class="poem-lines">
+              <span>Five days were all that our worlds could allow,</span>
+              <span>A borrowed horizon, a sacred <em>right now</em>.</span>
+              <span>Not a story of romance, not a promise to keep,</span>
+              <span>Just a once-in-a-lifetime connection, run deep.</span>
+              <span>When you know that the sand in the hourglass is thin,</span>
+              <span>You listen much closer, you let the light in.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER III: THE GLOW ON THE SCREEN (DUAL PHOTO GALLERY) -->
+    <section class="section chapter" id="chapter-3">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">III</span>
+          <h2 class="chapter-title">Every Frame of the Glow</h2>
+        </div>
+
+        <div class="photo-bridge-stage reveal">
+          <figure class="polaroid-frame tilt-neg" data-tilt data-lightbox="assets/her.jpg" data-caption="Every smile, every expression caught in the glow.">
+            <div class="masking-tape"></div>
+            <div class="photo-inner">
+              <img src="assets/her.jpg" alt="Her portrait" loading="lazy" />
+            </div>
+            <figcaption class="polaroid-caption">the light on the screen ✦</figcaption>
+          </figure>
+
+          <div class="bridge-connector" aria-hidden="true">
+            <svg viewBox="0 0 180 90" class="bridge-svg">
+              <path class="draw-path bridge-arc" d="M10 65 Q 90 5, 170 65" fill="none" stroke="#f4b961" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" />
+              <text x="90" y="26" text-anchor="middle" class="bridge-svg-text">miles in between</text>
+            </svg>
+          </div>
+
+          <figure class="polaroid-frame tilt-pos" data-tilt data-lightbox="assets/him.jpg" data-caption="Listening closer, letting the light in.">
+            <div class="masking-tape"></div>
+            <div class="photo-inner">
+              <img src="assets/him.jpg" alt="His portrait" loading="lazy" />
+            </div>
+            <figcaption class="polaroid-caption">memory’s light ✦</figcaption>
+          </figure>
+        </div>
+
+        <article class="stanza-card centered-card reveal">
+          <p class="poem-lines">
+            <span>I will keep every frame of the glow on the screen,</span>
+            <span>The laughter that bridged all the miles in between,</span>
+            <span>The way your hands moved as you chased down a thought,</span>
+            <span>The expressions you made when a feeling was caught.</span>
+            <span>We talked about everything—heavy and bright—</span>
+            <span>Turning ordinary hours into memory’s light.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER IV: A WONDER THAT'S RARE (SPOTLIGHT) -->
+    <section class="section chapter chapter-spotlight" id="chapter-4">
+      <div class="spray-blob blob-gold-large" aria-hidden="true"></div>
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">IV</span>
+          <h2 class="chapter-title">A Wonder That’s Rare</h2>
+        </div>
+
+        <div class="spotlight-layout">
+          <div class="spotlight-photo-wrap reveal">
+            <div class="graffiti-crown" aria-hidden="true">
+              <svg viewBox="0 0 120 60" width="90">
+                <path class="draw-path" d="M15 48 L25 18 L48 35 L60 12 L72 35 L95 18 L105 48 Z" fill="none" stroke="#f4b961" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="spotlight-frame" data-tilt data-lightbox="assets/her.jpg" data-caption="The kindest of souls, so unguarded and true.">
+              <img src="assets/her.jpg" alt="Portrait of a kind soul" loading="lazy" />
+              <div class="spotlight-sticker">one of a kind</div>
+            </div>
+          </div>
+
+          <article class="stanza-card spotlight-card reveal delay-1">
+            <div class="graffiti-mini-tag">pure grace ✦</div>
+            <p class="poem-lines">
+              <span>You carry a wonder that’s rare in this place:</span>
+              <span>A mind full of wisdom, a spirit of grace,</span>
+              <span>Mature in the strength that you show to the world,</span>
+              <span>Yet holding the heart of an innocent girl.</span>
+              <span>The kindest of souls, so unguarded and true,</span>
+              <span>There is simply no one quite fashioned like you.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER V: TONIGHT & A LAST WISH -->
+    <section class="section chapter" id="chapter-5">
+      <div class="container">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">V</span>
+          <h2 class="chapter-title">Tonight &amp; a Last Wish</h2>
+        </div>
+
+        <div class="wish-stack">
+          <article class="stanza-card reveal">
+            <span class="stanza-label">The Close of the Retreat</span>
+            <p class="poem-lines">
+              <span>Tonight is the close of our five-day retreat,</span>
+              <span>Where two separate paths were permitted to meet.</span>
+              <span>We return to our lives, to the roads we must walk,</span>
+              <span>To the quiet that follows the end of our talk.</span>
+              <span>And though we can’t stretch out this moment to stay,</span>
+              <span>Nothing can take what we lived here away.</span>
+            </p>
+          </article>
+
+          <div class="graffiti-banner reveal" aria-hidden="true">
+            <span class="banner-tag tag-1">more than enough</span>
+            <span class="banner-dot">✦</span>
+            <span class="banner-tag tag-2">protect your peace</span>
+            <span class="banner-dot">✦</span>
+            <span class="banner-tag tag-3">pure gold</span>
+          </div>
+
+          <div class="stanza-grid">
+            <article class="stanza-card wish-highlight reveal">
+              <span class="stanza-label">Never Dim Your Light</span>
+              <p class="poem-lines">
+                <span>So take this last wish as the evening winds down:</span>
+                <span>Stop giving your peace to the weight of the crowd.</span>
+                <span>Don’t shrink who you are just to make others tall,</span>
+                <span>Don’t dim your own brightness or question your all.</span>
+                <span>You are more than enough—you are truly the best,</span>
+                <span>And you deserve every joy, every warmth, every rest.</span>
+              </p>
+            </article>
+
+            <article class="stanza-card wish-highlight reveal delay-1">
+              <span class="stanza-label">Let Your Days Be Gentle</span>
+              <p class="poem-lines">
+                <span>Step back from the noise when your mind starts to race,</span>
+                <span>Take breaks for yourself, give your spirit some space.</span>
+                <span>Stop carrying worries that aren’t yours to hold,</span>
+                <span>Let your days be as gentle as your heart is pure gold.</span>
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER VI: FINALE -->
+    <section class="section chapter finale" id="chapter-6">
+      <div class="spray-blob blob-finale" aria-hidden="true"></div>
+      <div class="container finale-inner">
+        <div class="chapter-header reveal">
+          <span class="chapter-num">VI</span>
+          <h2 class="chapter-title">Always</h2>
+        </div>
+
+        <article class="stanza-card finale-card reveal">
+          <p class="poem-lines finale-lines">
+            <span>Some bonds aren’t measured in years or in miles,</span>
+            <span>They live in five days, in a handful of smiles.</span>
+            <span>A rare, quiet miracle, honest and true—</span>
+            <span class="final-vow">I will always be grateful, and I will always love you.</span>
+          </p>
+        </article>
+
+        <div class="finale-graffiti reveal">
+          <svg class="signature-svg" viewBox="0 0 460 100" aria-hidden="true">
+            <path class="draw-path" d="M30 62 C 110 20, 210 92, 300 45 C 350 22, 400 50, 435 35" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f4b961" />
+                <stop offset="50%" stop-color="#f29cb8" />
+                <stop offset="100%" stop-color="#5ce1e6" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <p class="signature-text">Five Days • Forever Grateful</p>
+        </div>
+
+        <div class="finale-actions reveal">
+          <button class="btn-spark" id="btn-spark">
+            <span>✦</span> Send a Spark of Gold
+          </button>
+          <a href="#hero" class="btn-replay">↑ Read from the beginning</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close photo">✕</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Spray Mode Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
