@@ -44,8 +44,8 @@
 
   window.onYouTubeIframeAPIReady = function () {
     ytPlayer = new YT.Player('yt-player', {
-      height: '1',
-      width: '1',
+      height: '200',
+      width: '200',
       videoId: VIDEO_ID,
       playerVars: {
         autoplay: 0,
@@ -193,18 +193,20 @@
 
   reveals.forEach((el) => revealObserver.observe(el));
 
-  // ---- 3D Subtle Tilt on Polaroids ----
-  document.querySelectorAll('[data-tilt]').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.03)`;
+  // ---- 3D Subtle Tilt on Polaroids (pointer devices with hover only) ----
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.03)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
+  }
 
   // ---- Lightbox ----
   document.querySelectorAll('[data-lightbox]').forEach((item) => {
@@ -237,20 +239,36 @@
   let burstParticles = [];
   const palette = ['#f4b961', '#e86f51', '#f29cb8', '#5ce1e6', '#f7efe2'];
 
-  function resizeCanvases() {
-    ambCanvas.width = window.innerWidth;
-    ambCanvas.height = window.innerHeight;
-    sprayCanvas.width = window.innerWidth;
-    sprayCanvas.height = window.innerHeight;
+  let lastWidth = 0;
+  let viewW = window.innerWidth;
+  let viewH = window.innerHeight;
+
+  function resizeCanvases(force = false) {
+    const newW = window.innerWidth;
+    const newH = window.innerHeight;
+    // Ignore iOS Safari URL-bar height-only jiggle while scrolling so spray art stays intact
+    if (!force && newW === lastWidth && Math.abs(newH - viewH) < 140) return;
+    lastWidth = newW;
+    viewW = newW;
+    viewH = newH;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ambCanvas.width = Math.floor(viewW * dpr);
+    ambCanvas.height = Math.floor(viewH * dpr);
+    ambCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    sprayCanvas.width = Math.floor(viewW * dpr);
+    sprayCanvas.height = Math.floor(viewH * dpr);
+    sprayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function initParticles() {
-    const count = Math.min(60, Math.floor(window.innerWidth / 22));
+    const count = Math.min(55, Math.max(24, Math.floor(viewW / 18)));
     particles = [];
     for (let i = 0; i < count; i++) {
       particles.push({
-        x: Math.random() * ambCanvas.width,
-        y: Math.random() * ambCanvas.height,
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
         r: Math.random() * 2.2 + 0.8,
         vx: (Math.random() - 0.5) * 0.25,
         vy: -Math.random() * 0.35 - 0.08,
@@ -278,18 +296,18 @@
   }
 
   function animateAmbient() {
-    ambCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
+    ambCtx.clearRect(0, 0, viewW, viewH);
 
     // Floating embers
     for (const p of particles) {
       p.x += p.vx;
       p.y += p.vy;
       if (p.y < -10) {
-        p.y = ambCanvas.height + 10;
-        p.x = Math.random() * ambCanvas.width;
+        p.y = viewH + 10;
+        p.x = Math.random() * viewW;
       }
-      if (p.x < -10) p.x = ambCanvas.width + 10;
-      if (p.x > ambCanvas.width + 10) p.x = -10;
+      if (p.x < -10) p.x = viewW + 10;
+      if (p.x > viewW + 10) p.x = -10;
 
       ambCtx.beginPath();
       ambCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -327,13 +345,14 @@
   let isSpraying = false;
   let sprayColorIdx = 0;
 
-  resizeCanvases();
+  resizeCanvases(true);
   initParticles();
   animateAmbient();
 
   window.addEventListener('resize', () => {
-    resizeCanvases();
-    initParticles();
+    const prevW = lastWidth;
+    resizeCanvases(false);
+    if (lastWidth !== prevW) initParticles();
   });
 
   btnSprayMode.addEventListener('click', () => {
